@@ -90,7 +90,7 @@
     const L = D.leadership;
     const items = [
       { key: 'vc', role: 'Vice Chancellor', p: L.vc, sub: L.vc.title, quote: firstSentences(L.vc.message, 2, 1), meta: [['mail', L.vc.email], ['phone', L.vc.phone]] },
-      { key: 'dean', role: 'Dean of the Faculty', p: L.dean, sub: L.dean.title, quote: firstSentences(L.dean.message, 2, 3), meta: [['mail', L.dean.email], ['phone', L.dean.directPhone]] }
+      { key: 'dean', role: 'Dean of the Faculty', p: L.dean, sub: L.dean.title, quote: firstSentences(L.dean.message, 2, 2), meta: [['mail', L.dean.email], ['phone', L.dean.directPhone]] }
     ];
     grid.innerHTML = items.map((it) => `
       <article class="leader reveal">
