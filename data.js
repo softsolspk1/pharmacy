@@ -458,7 +458,7 @@ const FOPS_DATA = {
       "Biopharmaceutics & Pharmacokinetics Research Unit",
       "Quality Management & Compounding Suite"
     ],
-    "cover_img": "assets/img/stock/dept-pharmaceutics.jpg"
+    "cover_img": "assets/img/dept/pharmaceutics.jpg"
   },
   {
     "id": "pharmaceutical-chemistry",
@@ -479,7 +479,7 @@ const FOPS_DATA = {
       "Pharmaceutical Biochemistry & Molecular Analysis Lab",
       "Nanotechnology & Formulation Characterization Lab"
     ],
-    "cover_img": "assets/img/stock/dept-chemistry.jpg"
+    "cover_img": "assets/img/dept/chemistry.jpg"
   },
   {
     "id": "pharmacology",
@@ -501,7 +501,7 @@ const FOPS_DATA = {
       "Approved Experimental Animal Research Center",
       "Molecular Pharmacology & Histology Lab"
     ],
-    "cover_img": "assets/img/stock/dept-pharmacology.jpg"
+    "cover_img": "assets/img/dept/pharmacology.jpg"
   },
   {
     "id": "pharmacognosy",
@@ -522,7 +522,7 @@ const FOPS_DATA = {
       "Medicinal Plant Herbarium & Specimen Repository",
       "Natural Products Extraction & Bioassay Lab"
     ],
-    "cover_img": "assets/img/stock/dept-pharmacognosy.jpg"
+    "cover_img": "assets/img/dept/pharmacognosy.jpg"
   },
   {
     "id": "pharmacy-practice",
@@ -543,7 +543,7 @@ const FOPS_DATA = {
       "Community Pharmacy Dispensing & Counseling Unit",
       "Hospital Clinical Clerkship Program (Affiliated Tertiary Care Hospitals)"
     ],
-    "cover_img": "assets/img/stock/dept-practice.jpg"
+    "cover_img": "assets/img/dept/practice.jpg"
   }
 ],
   curriculum: [
