@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" href="assets/brand/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/campus/home-1.jpg">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -78,6 +78,7 @@
       <a href="#admissions">Admissions</a>
       <a href="#calendar">Academic Calendar</a>
       <a href="catalogue.pdf" target="_blank" rel="noopener">Catalogue 2026–27</a>
+      <a href="#contact">Contact</a>
       <a href="https://uok.edu.pk" target="_blank" rel="noopener">uok.edu.pk ↗</a>
     </div>
   </div>
@@ -99,29 +100,53 @@
     </a>
 
     <nav class="main-nav" aria-label="Main">
-      <div class="nav-drop">
+      <div class="nav-drop" data-nav="about">
         <button type="button" aria-haspopup="true">About <svg><use href="#i-chev"/></svg></button>
         <div class="nav-panel">
           <a href="#about"><b>History &amp; Heritage</b><small>Pakistan's first faculty of pharmacy, since 1964</small></a>
           <a href="#leadership"><b>Leadership</b><small>Messages from the Vice Chancellor &amp; Dean</small></a>
-          <a href="#milestones"><b>Milestones</b><small>Decades of pioneering achievements</small></a>
-          <a href="#gallery"><b>Campus &amp; People</b><small>Facilities and our technical staff</small></a>
+          <a href="#rankings"><b>Rankings &amp; Accreditation</b><small>QS rankings, PCP &amp; HEC approval</small></a>
+          <a href="#gallery"><b>Campus &amp; People</b><small>Photo gallery and our technical staff</small></a>
         </div>
       </div>
       <a href="#departments">Departments</a>
-      <div class="nav-drop">
+      <div class="nav-drop" data-nav="academics">
         <button type="button" aria-haspopup="true">Academics <svg><use href="#i-chev"/></svg></button>
         <div class="nav-panel">
-          <a href="#program"><b>Pharm.D. Program</b><small>5 years · 10 semesters · course schedule</small></a>
+          <a href="#programs"><b>Degree Programs</b><small>Pharm.D., M.Phil. &amp; Ph.D.</small></a>
+          <a href="#program"><b>Pharm.D. Curriculum</b><small>5 years · 10 semesters · course schedule</small></a>
           <a href="#admissions"><b>Admissions &amp; Rules</b><small>Merit categories, attendance, promotion</small></a>
           <a href="#calendar"><b>Academic Calendar</b><small>Morning &amp; evening programs</small></a>
         </div>
       </div>
-      <a href="#faculty">Faculty</a>
-      <a href="#research">Research</a>
-      <a href="#student-life">Student Life</a>
-      <a href="alumni.html">Alumni</a>
-      <a href="#contact">Contact</a>
+      <div class="nav-drop" data-nav="people">
+        <button type="button" aria-haspopup="true">Faculty <svg><use href="#i-chev"/></svg></button>
+        <div class="nav-panel">
+          <a href="#faculty"><b>Faculty Directory</b><small>Profiles of our professors and lecturers</small></a>
+          <a href="people.html"><b>Academic Team</b><small>Adjunct, visiting faculty &amp; teaching assistants</small></a>
+          <a href="people.html#advisors"><b>Student Advisors</b><small>Advisory office in the New Building</small></a>
+          <a href="people.html#committees"><b>Faculty Committees</b><small>Library, scholarship, career fair &amp; more</small></a>
+        </div>
+      </div>
+      <div class="nav-drop" data-nav="research">
+        <button type="button" aria-haspopup="true">Research <svg><use href="#i-chev"/></svg></button>
+        <div class="nav-panel">
+          <a href="#research"><b>Research Institutes</b><small>RIPS, BBRF, Tibb-e-Nabavi lab</small></a>
+          <a href="research.html"><b>Grants &amp; Innovation</b><small>NRPU, SRSP, PSF and the Sindh HEC showcase</small></a>
+          <a href="research.html#mou"><b>Partnerships &amp; MoUs</b><small>Hospitals, pharmacies and industry</small></a>
+          <a href="#publications"><b>PJPS &amp; Publications</b><small>Our journals and indexing</small></a>
+        </div>
+      </div>
+      <a href="facilities.html" data-nav="campus">Campus</a>
+      <div class="nav-drop" data-nav="life">
+        <button type="button" aria-haspopup="true">Student Life <svg><use href="#i-chev"/></svg></button>
+        <div class="nav-panel">
+          <a href="#student-life"><b>Clubs &amp; Societies</b><small>Science, literary, sports and leisure clubs</small></a>
+          <a href="#student-life"><b>Career Fair &amp; Events</b><small>KUAPC, science fair, sports gala</small></a>
+          <a href="facilities.html#green"><b>Green Spaces</b><small>Restored lawns and student seating</small></a>
+          <a href="alumni.html"><b>Alumni</b><small>Register and stay connected</small></a>
+        </div>
+      </div>
     </nav>
 
     <div class="header-actions">
@@ -136,19 +161,28 @@
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
 <aside class="drawer" id="drawer" aria-label="Mobile menu">
   <div class="drawer-head">
-    <strong style="font-family:var(--font-serif);color:var(--brand-800)">Menu</strong>
+    <strong style="font-family:var(--font-display);color:var(--brand-800)">Menu</strong>
     <button class="icon-btn" type="button" id="menuClose" aria-label="Close menu"><svg><use href="#i-close"/></svg></button>
   </div>
   <nav>
+    <span class="drawer-label">About</span>
     <a href="#about">About the Faculty</a>
     <a href="#leadership">Leadership</a>
+    <a href="#rankings">Rankings &amp; Accreditation</a>
     <a href="#departments">Departments</a>
-    <a href="#program">Pharm.D. Program</a>
-    <a href="#faculty">Faculty Directory</a>
-    <a href="#research">Research &amp; Facilities</a>
-    <a href="#publications">Publications</a>
+    <span class="drawer-label">Academics</span>
+    <a href="#programs">Degree Programs</a>
+    <a href="#program">Pharm.D. Curriculum</a>
     <a href="#admissions">Admissions &amp; Rules</a>
     <a href="#calendar">Academic Calendar</a>
+    <span class="drawer-label">People &amp; Research</span>
+    <a href="#faculty">Faculty Directory</a>
+    <a href="people.html">Academic Team &amp; Advisors</a>
+    <a href="#research">Research Institutes</a>
+    <a href="research.html">Grants, Innovation &amp; MoUs</a>
+    <a href="#publications">PJPS &amp; Publications</a>
+    <span class="drawer-label">Campus &amp; Community</span>
+    <a href="facilities.html">Campus &amp; Infrastructure</a>
     <a href="#student-life">Student Life</a>
     <a href="#gallery">Gallery</a>
     <a href="alumni.html">Alumni</a>
@@ -219,6 +253,38 @@
     </div>
   </div>
 
+  <!-- ============ RANKINGS ============ -->
+  <section class="section" id="rankings" style="padding-bottom:0">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Rankings &amp; Accreditation</span>
+        <h2>Ranked among the world's top 200 for Pharmacy &amp; Pharmacology</h2>
+        <p>The University of Karachi in the QS World University Rankings 2027, and the subject ranking earned by the Faculty.</p>
+      </div>
+      <div class="rank-wrap">
+        <div class="rank-cards">
+          <div class="rank-card r2 reveal"><small>QS by Subject</small><strong>#151–200</strong><span>Pharmacy &amp; Pharmacology</span></div>
+          <div class="rank-card r1 reveal"><small>QS World University Rankings 2027</small><strong>#1201–1400</strong><span>University of Karachi, overall</span></div>
+          <div class="rank-card r3 reveal"><small>QS Asian University Rankings</small><strong>#=298</strong><span>Among universities in Asia</span></div>
+          <div class="rank-card r4 reveal"><small>QS Sustainability Ranking</small><strong>#1501+</strong><span>Environmental &amp; social impact</span></div>
+        </div>
+        <div class="rank-panel reveal">
+          <h3>Subject ranking scores</h3>
+          <p>QS indicator scores for Pharmacy &amp; Pharmacology (out of 100).</p>
+          <div class="bar" style="--bc:var(--indigo)"><div class="bar-top"><span>Citations per paper</span><span>82.9</span></div><div class="bar-track"><div class="bar-fill" style="--v:82.9%"></div></div></div>
+          <div class="bar" style="--bc:var(--violet)"><div class="bar-top"><span>H-index citations</span><span>68.7</span></div><div class="bar-track"><div class="bar-fill" style="--v:68.7%"></div></div></div>
+          <div class="bar" style="--bc:var(--brand-600)"><div class="bar-top"><span>International research network</span><span>66.5</span></div><div class="bar-track"><div class="bar-fill" style="--v:66.5%"></div></div></div>
+          <div class="bar" style="--bc:var(--rose)"><div class="bar-top"><span>Academic reputation</span><span>59.8</span></div><div class="bar-track"><div class="bar-fill" style="--v:59.8%"></div></div></div>
+          <div class="bar" style="--bc:var(--amber)"><div class="bar-top"><span>Employer reputation</span><span>45.0</span></div><div class="bar-track"><div class="bar-fill" style="--v:45%"></div></div></div>
+          <div class="accredit">
+            <span><svg><use href="#i-shield"/></svg>Pharmacy Council of Pakistan</span>
+            <span><svg><use href="#i-check"/></svg>Higher Education Commission</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ ABOUT ============ -->
   <section class="section" id="about">
     <div class="container">
@@ -232,7 +298,7 @@
             <li><svg><use href="#i-check"/></svg><span>Revised NCRC-HEC/PCP Pharm.D. curriculum, implemented from 2026</span></li>
             <li><svg><use href="#i-check"/></svg><span>Capstone projects and an Experiential Learning Program (ELP)</span></li>
             <li><svg><use href="#i-check"/></svg><span>MoUs with tertiary-care hospitals for clinical clerkships</span></li>
-            <li><svg><use href="#i-check"/></svg><span>Two scholarly journals, including the PJPS (Impact Factor 0.692)</span></li>
+            <li><svg><use href="#i-check"/></svg><span>Two scholarly journals, including the PJPS (JCR Impact Factor 0.6, 2024)</span></li>
           </ul>
         </div>
         <div class="about-media reveal">
@@ -253,6 +319,7 @@
           <div class="tl-item reveal"><div class="tl-year">1973</div><h4>First faculty in Pakistan</h4><p>Elevated to a full faculty with four departments.</p></div>
           <div class="tl-item reveal"><div class="tl-year">1985</div><h4>PJPS launched</h4><p>Pakistan Journal of Pharmaceutical Sciences begins publication.</p></div>
           <div class="tl-item reveal"><div class="tl-year">1996</div><h4>RIPS established</h4><p>Research Institute of Pharmaceutical Sciences opens for postgraduate research.</p></div>
+          <div class="tl-item reveal"><div class="tl-year">2014</div><h4>New Building</h4><p>A second academic block opens with classrooms, labs and the Dean's Office.</p></div>
           <div class="tl-item reveal"><div class="tl-year">2015</div><h4>Pharmacy Practice</h4><p>Fifth department created as practice shifts "from pill to patient".</p></div>
           <div class="tl-item reveal"><div class="tl-year">2016</div><h4>BBRF inaugurated</h4><p>Bioavailability &amp; Bioequivalence Research Facility opens.</p></div>
           <div class="tl-item reveal"><div class="tl-year">2024</div><h4>Tibb-e-Nabavi Lab</h4><p>Research lab for herbal drugs and cosmeceuticals established.</p></div>
@@ -286,6 +353,34 @@
     </div>
   </section>
 
+  <!-- ============ DEGREE PROGRAMS ============ -->
+  <section class="section" id="programs" style="padding-top:0">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Approved Degree Programs</span>
+        <h2>From a professional doctorate to research degrees</h2>
+        <p>One undergraduate professional program approved by the Pharmacy Council of Pakistan and HEC, and postgraduate research degrees in all five disciplines.</p>
+      </div>
+      <div class="prog-grid">
+        <article class="prog-main reveal">
+          <span class="prog-label">Graduate program · PCP &amp; HEC approved</span>
+          <h3>Doctor of Pharmacy (Pharm.D.)</h3>
+          <p>A five-year professional degree under the NCRC-HEC and PCP approved curriculum (2025), offered from Batch 2030 (January 2026 intake).</p>
+          <div class="tags"><span>5 professional years</span><span>195 Cr. Hrs.</span><span>Morning &amp; evening</span><span>Clinical clerkships</span></div>
+          <a href="#program" class="btn btn-ghost-light">View the curriculum <svg><use href="#i-arrow"/></svg></a>
+        </article>
+        <div class="prog-list">
+          <p>Postgraduate programs · HEC approved</p>
+          <div class="prog-item dc-pharmaceutics reveal"><span class="ql-icon"><svg><use href="#i-pill"/></svg></span><div><b>Pharmaceutics</b><small>Drug delivery, formulation &amp; biopharmaceutics</small></div><div class="deg"><span>M.Phil.</span><span>Ph.D.</span></div></div>
+          <div class="prog-item dc-chemistry reveal"><span class="ql-icon"><svg><use href="#i-atom"/></svg></span><div><b>Pharmaceutical Chemistry</b><small>Medicinal chemistry, analysis &amp; synthesis</small></div><div class="deg"><span>M.Phil.</span><span>Ph.D.</span></div></div>
+          <div class="prog-item dc-pharmacology reveal"><span class="ql-icon"><svg><use href="#i-heart"/></svg></span><div><b>Pharmacology</b><small>Drug action, toxicology &amp; neuropharmacology</small></div><div class="deg"><span>M.Phil.</span><span>Ph.D.</span></div></div>
+          <div class="prog-item dc-pharmacognosy reveal"><span class="ql-icon"><svg><use href="#i-leaf"/></svg></span><div><b>Pharmacognosy</b><small>Natural products &amp; herbal medicine</small></div><div class="deg"><span>M.Phil.</span><span>Ph.D.</span></div></div>
+          <div class="prog-item dc-practice reveal"><span class="ql-icon"><svg><use href="#i-users"/></svg></span><div><b>Pharmacy Practice</b><small>Clinical &amp; community pharmacy</small></div><div class="deg"><span>M.Phil.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ PROGRAM ============ -->
   <section class="section section-soft" id="program">
     <div class="container">
@@ -301,7 +396,7 @@
       <div class="program-highlights">
         <div class="ph reveal"><strong>5</strong><span>Professional years</span></div>
         <div class="ph reveal"><strong>10</strong><span>Semesters</span></div>
-        <div class="ph reveal"><strong id="totalCredits">194</strong><span>Total credit hours</span></div>
+        <div class="ph reveal"><strong id="totalCredits">195</strong><span>Total credit hours (without specialisation)</span></div>
         <div class="ph reveal"><strong id="totalCourses">98</strong><span>Courses across five departments</span></div>
       </div>
 
@@ -332,6 +427,24 @@
           </div>
         </article>
       </div>
+
+      <div class="adopt reveal">
+        <div class="adopt-head">
+          <div>
+            <span class="leader-role">New curriculum · NCRC &amp; PCP Pharm.D.</span>
+            <h3>How the revised curriculum was adopted</h3>
+            <p>Faculty members represented the University at both national curriculum bodies before the Faculty adopted the curriculum.</p>
+          </div>
+          <div class="adopt-meta"><span>Base: NCRC-HEC &amp; PCP 2025</span><span>195 Cr. Hrs. (without specialisation)</span><span>Batch 2030 · January 2026 intake</span></div>
+        </div>
+        <div class="steps">
+          <div class="step"><b>December 2024</b><strong>HEC-NCRC</strong><p>Dr. Farrukh Rafiq Ahmed (Pharmaceutics) represented the Faculty.</p></div>
+          <div class="step"><b>July 2025</b><strong>PCP curriculum meeting</strong><p>Prof. Dr. Muhammad Harris Shoaib and Prof. Dr. Faiyaz H.M. Vaid represented the Faculty.</p></div>
+          <div class="step"><b>23 September 2025</b><strong>1st Board of Faculty</strong><p>Proposal and guidance for adoption through the departmental Boards of Studies.</p></div>
+          <div class="step"><b>14 October 2025</b><strong>2nd Board of Faculty</strong><p>Curriculum approved and sent to the Academic Council.</p></div>
+          <div class="step"><b>24 November 2025</b><strong>Academic Council</strong><p>Adopted by the Academic Council of the University of Karachi.</p></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -343,6 +456,13 @@
         <h2>Faculty directory</h2>
         <p>Meet the professors, researchers and lecturers who teach across our five departments. Select a profile for qualifications, research interests and contact details.</p>
       </div>
+      <div class="team-strip">
+        <div class="team-card dc-pharmaceutics reveal"><b>Pharmaceutics</b><div class="big">13<small>faculty</small></div><ul><li>5 Professors · 1 Associate</li><li>5 Assistant · 2 Lecturers</li></ul></div>
+        <div class="team-card dc-chemistry reveal"><b>Pharm. Chemistry</b><div class="big">7<small>faculty</small></div><ul><li>4 Professors · 1 Associate</li><li>2 Assistant Professors</li></ul></div>
+        <div class="team-card dc-pharmacology reveal"><b>Pharmacology</b><div class="big">10<small>faculty</small></div><ul><li>2 Professors · 4 Associate</li><li>3 Assistant · 1 Lecturer</li></ul></div>
+        <div class="team-card dc-pharmacognosy reveal"><b>Pharmacognosy</b><div class="big">6<small>faculty</small></div><ul><li>2 Professors · 1 Associate</li><li>3 Assistant Professors</li></ul></div>
+        <div class="team-card dc-practice reveal"><b>Pharmacy Practice</b><div class="big">1<small>coordinator</small></div><ul><li>Professor &amp; Coordinator</li><li>+ 2 clinical coordinators</li></ul></div>
+      </div>
       <div class="fac-toolbar">
         <div class="fac-filters" id="facFilters" role="group" aria-label="Filter by department"></div>
         <label class="search-field">
@@ -352,6 +472,11 @@
         </label>
       </div>
       <div class="fac-grid" id="facGrid"></div>
+      <div class="more-row">
+        <a href="people.html" class="btn btn-brand">Adjunct, visiting &amp; teaching staff <svg><use href="#i-arrow"/></svg></a>
+        <a href="people.html#advisors" class="btn btn-outline">Student advisors</a>
+        <a href="people.html#committees" class="btn btn-outline">Faculty committees</a>
+      </div>
     </div>
   </section>
 
@@ -405,14 +530,68 @@
           </div>
         </article>
         <article class="r-card reveal">
-          <div class="r-img"><img src="assets/img/stock/library.jpg" alt="Library shelves filled with books" loading="lazy" width="1600" height="938"><span class="r-tag">10,000+ volumes</span></div>
+          <div class="r-img"><img src="assets/img/facilities/library.jpg" alt="Reading hall of the Faculty's seminar library" loading="lazy" width="1280" height="960"><span class="r-tag">6,886 books</span></div>
           <div class="r-body">
             <h3>Seminar Library &amp; Digital E-Library</h3>
-            <p>Holds pharmacopoeias, textbooks, journals and monographs, with access to the HEC National Digital Library. Staffed by professional librarians.</p>
+            <p>A 75-seat, air-conditioned reading hall with 6,886 books, 18 periodical journals and computer stations, plus access to the HEC National Digital Library.</p>
             <div class="r-foot"><svg><use href="#i-book"/></svg>ScienceDirect, PubMed, SpringerLink &amp; Wiley</div>
           </div>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ CAMPUS ============ -->
+  <section class="section" id="campus">
+    <div class="container">
+      <div class="infra">
+        <div class="infra-media reveal">
+          <img class="im-a" src="assets/img/facilities/new-building.jpg" alt="The Faculty's New Building, opened in 2014" loading="lazy" width="1280" height="960">
+          <img class="im-b" src="assets/img/facilities/auditorium.jpg" alt="Students attending a session in the 220-seat auditorium" loading="lazy" width="1600" height="1067">
+          <img class="im-c" src="assets/img/facilities/model-pharmacy.jpg" alt="Model pharmacy lab in the New Building" loading="lazy" width="1125" height="630">
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">Campus &amp; Infrastructure</span>
+          <h2 class="section-title" style="font-size:clamp(1.9rem,3.4vw,2.75rem)">Two academic buildings built for teaching and research</h2>
+          <p style="color:var(--muted);font-size:1.04rem">The Old Building (1973) and the New Building (2014) hold the Faculty's classrooms, laboratories, auditorium and library. Both are covered by fire safety systems, CCTV and campus-wide Wi-Fi, with solar and generator back-up power.</p>
+          <div class="kpis">
+            <div class="kpi"><strong>220+</strong><span>Seat auditorium with surround audio</span></div>
+            <div class="kpi"><strong>18</strong><span>Pharm.D. teaching laboratories</span></div>
+            <div class="kpi"><strong>14</strong><span>Classrooms, including 2 smart classrooms</span></div>
+            <div class="kpi"><strong>~100</strong><span>CCTV cameras across the Faculty</span></div>
+            <div class="kpi"><strong>~27</strong><span>Wi-Fi access points</span></div>
+            <div class="kpi"><strong>30 KVA</strong><span>Hybrid solar power system</span></div>
+          </div>
+          <a href="facilities.html" class="btn btn-brand">Explore campus facilities <svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PARTNERS ============ -->
+  <section class="section section-soft" id="partners">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Partnerships</span>
+        <h2>Memoranda of understanding with healthcare and industry</h2>
+        <p>Agreements with hospitals, community pharmacy chains and pharmaceutical companies support clinical clerkships, training and joint research.</p>
+      </div>
+    </div>
+    <div class="marquee" aria-label="Partner hospitals and healthcare organisations">
+      <div class="marquee-track">
+        <span class="m-chip h"><i></i>National Institute of Child Health</span><span class="m-chip h"><i></i>Darul Sehat Hospital</span><span class="m-chip h"><i></i>NIBD Hospital</span><span class="m-chip h"><i></i>Children Hospital</span><span class="m-chip h"><i></i>Patel Hospital</span><span class="m-chip h"><i></i>Dow University Hospital</span><span class="m-chip h"><i></i>SIUT</span><span class="m-chip i"><i></i>Bosch Pharmaceuticals</span><span class="m-chip i"><i></i>Medics Laboratories</span><span class="m-chip i"><i></i>Dimension Research</span>
+        <span class="m-chip h" aria-hidden="true"><i></i>National Institute of Child Health</span><span class="m-chip h" aria-hidden="true"><i></i>Darul Sehat Hospital</span><span class="m-chip h" aria-hidden="true"><i></i>NIBD Hospital</span><span class="m-chip h" aria-hidden="true"><i></i>Children Hospital</span><span class="m-chip h" aria-hidden="true"><i></i>Patel Hospital</span><span class="m-chip h" aria-hidden="true"><i></i>Dow University Hospital</span><span class="m-chip h" aria-hidden="true"><i></i>SIUT</span><span class="m-chip i" aria-hidden="true"><i></i>Bosch Pharmaceuticals</span><span class="m-chip i" aria-hidden="true"><i></i>Medics Laboratories</span><span class="m-chip i" aria-hidden="true"><i></i>Dimension Research</span>
+      </div>
+    </div>
+    <div class="marquee" aria-label="Partner community pharmacies">
+      <div class="marquee-track">
+        <span class="m-chip c"><i></i>Dvago Pharmacy &amp; Wellness Experts</span><span class="m-chip c"><i></i>Al-Khidmat Pharmacy</span><span class="m-chip c"><i></i>One Health Pharmacy</span><span class="m-chip c"><i></i>Meri Pharmacy</span><span class="m-chip c"><i></i>The Chemist</span><span class="m-chip c"><i></i>Dawa Healthcare</span><span class="m-chip h"><i></i>Karachi Institute of Heart Diseases</span><span class="m-chip h"><i></i>Creek Hospital</span><span class="m-chip h"><i></i>Ziauddin Hospital</span>
+        <span class="m-chip c" aria-hidden="true"><i></i>Dvago Pharmacy &amp; Wellness Experts</span><span class="m-chip c" aria-hidden="true"><i></i>Al-Khidmat Pharmacy</span><span class="m-chip c" aria-hidden="true"><i></i>One Health Pharmacy</span><span class="m-chip c" aria-hidden="true"><i></i>Meri Pharmacy</span><span class="m-chip c" aria-hidden="true"><i></i>The Chemist</span><span class="m-chip c" aria-hidden="true"><i></i>Dawa Healthcare</span><span class="m-chip h" aria-hidden="true"><i></i>Karachi Institute of Heart Diseases</span><span class="m-chip h" aria-hidden="true"><i></i>Creek Hospital</span><span class="m-chip h" aria-hidden="true"><i></i>Ziauddin Hospital</span>
+      </div>
+    </div>
+    <div class="container">
+      <div class="legend"><span><i style="--mc:var(--rose)"></i>Hospitals &amp; healthcare</span><span><i style="--mc:var(--emerald)"></i>Community pharmacies</span><span><i style="--mc:var(--indigo)"></i>Industry &amp; research</span></div>
+      <div class="more-row" style="margin-top:22px"><a href="research.html#mou" class="link-arrow">See all partners, including MoUs in process <svg><use href="#i-arrow"/></svg></a></div>
     </div>
   </section>
 
@@ -429,15 +608,19 @@
           <span class="eyebrow" style="color:#f2b48f">Flagship journal · since 1985</span>
           <h3>Pakistan Journal of Pharmaceutical Sciences (PJPS)</h3>
           <p>The Faculty's official bi-monthly, peer-reviewed international journal. It publishes original research and review articles in pharmaceutics, medicinal chemistry, natural products, pharmacology and clinical practice.</p>
-          <div class="pub-kpis">
-            <div><strong>0.692</strong><span>Clarivate Impact Factor</span></div>
-            <div><strong>6×</strong><span>Issues per year</span></div>
-            <div><strong>40+</strong><span>Years of publication</span></div>
+          <div class="pjps-mini">
+            <div><strong>0.6</strong><span>JCR Impact Factor 2024</span></div>
+            <div><strong>0.8</strong><span>5-year Impact Factor</span></div>
+            <div><strong>1.4</strong><span>Scopus CiteScore</span></div>
+            <div><strong>5,885</strong><span>Articles since 1988</span></div>
           </div>
           <ul class="index-chips">
-            <li>MEDLINE / PubMed</li><li>Web of Science</li><li>Chemical Abstracts</li><li>Index Copernicus</li><li>CAB Abstracts</li><li>SCImago</li><li>Global Health</li><li>EBSCO</li><li>PakMediNet</li>
+            <li>PubMed / NLM</li><li>Scopus</li><li>Clarivate SCIE</li><li>EMBASE</li><li>HEC</li><li>EBSCO</li><li>CABI</li><li>Index Copernicus</li><li>SCImago</li><li>+18 more</li>
           </ul>
-          <a href="https://www.pjps.pk" target="_blank" rel="noopener" class="btn btn-primary">Visit the journal <svg><use href="#i-ext"/></svg></a>
+          <div style="display:flex;flex-wrap:wrap;gap:12px">
+            <a href="https://www.pjps.pk" target="_blank" rel="noopener" class="btn btn-primary">Visit the journal <svg><use href="#i-ext"/></svg></a>
+            <a href="research.html#pjps" class="btn btn-ghost-light">Editors, metrics &amp; indexing</a>
+          </div>
         </article>
         <div class="pub-list">
           <article class="pub-item reveal"><span class="ql-icon"><svg><use href="#i-file"/></svg></span><div><small>Bi-annual · Supervised by the Dean</small><h4>Pakistan Journal of Pharmacology</h4><p>A peer-reviewed journal for cellular, biochemical and clinical pharmacology, published by the Faculty since 1988.</p></div></article>
@@ -558,9 +741,14 @@
             <p>Founded in 2013 under the patronage of the Dean, the KUPSC supports students' growth outside the classroom through four clubs and a yearly industrial study tour.</p>
           </div>
           <div class="clubs" id="clubGrid"></div>
+          <div class="events reveal">
+            <div class="event"><b>Pharma Career Fair (KUAPC)</b><p>Career orientation summit, annual career fair, skill labs forum and a graduate readiness program.</p></div>
+            <div class="event"><b>Science &amp; seminars</b><p>World Pharmacists Day, the annual science fair, poster competitions, seminars and workshops.</p></div>
+            <div class="event"><b>Sports, leisure &amp; literature</b><p>Sports gala, cricket championship, annual picnic, fun gala, poetry and literature events.</p></div>
+          </div>
           <div class="tour reveal">
             <b>Annual industrial study tour</b>
-            <p>Final-year Pharm.D. students tour pharmaceutical manufacturing plants and pharmacy faculties across Pakistan. Junior batches visit industrial plants in Karachi.</p>
+            <p>Final-year Pharm.D. students tour pharmaceutical manufacturing plants and pharmacy faculties across Pakistan. Junior batches visit industrial plants in Karachi. The clubs and committees work under the chief patronage of the Dean, Prof. Dr. Muhammad Harris Shoaib. <a href="people.html#committees" style="color:#fdba74">Student-facing committees →</a></p>
           </div>
         </div>
         <div class="life-media reveal">
@@ -583,6 +771,8 @@
         <button class="g-item g-tall reveal" data-full="assets/img/campus/pharmacy-building.jpg"><img src="assets/img/campus/pharmacy-building.jpg" alt="Faculty of Pharmacy building" loading="lazy"><figcaption><b>Faculty of Pharmacy</b>Main academic complex</figcaption></button>
         <button class="g-item g-wide reveal" data-full="assets/img/campus/uok-gate.jpg"><img src="assets/img/campus/uok-gate.jpg" alt="University of Karachi main gate" loading="lazy"><figcaption><b>University of Karachi</b>Main gate, University Road</figcaption></button>
         <button class="g-item reveal" data-full="assets/img/campus/staff-dean-office.jpg"><img src="assets/img/campus/staff-dean-office.jpg" alt="Dean office staff" loading="lazy"><figcaption><b>Dean's Office</b>Administrative staff</figcaption></button>
+        <button class="g-item g-wide reveal" data-full="assets/img/facilities/auditorium.jpg"><img src="assets/img/facilities/auditorium.jpg" alt="Students in the Faculty auditorium" loading="lazy"><figcaption><b>Auditorium</b>220+ seats, Old Building</figcaption></button>
+        <button class="g-item reveal" data-full="assets/img/facilities/pharmacy-sign.jpg"><img src="assets/img/facilities/pharmacy-sign.jpg" alt="PHARMACY lettering on the Faculty lawn" loading="lazy"><figcaption><b>Faculty lawn</b>New Building</figcaption></button>
         <button class="g-item g-tall reveal" data-full="assets/img/stock/preclinical.jpg"><img src="assets/img/stock/preclinical.jpg" alt="Researcher working at a microscope" loading="lazy"><figcaption><b>Research laboratories</b>Postgraduate &amp; preclinical research</figcaption></button>
         <button class="g-item reveal" data-full="assets/img/campus/staff-library.jpg"><img src="assets/img/campus/staff-library.jpg" alt="Seminar library staff" loading="lazy"><figcaption><b>Seminar Library</b>Library staff</figcaption></button>
         <button class="g-item reveal" data-full="assets/img/campus/staff-pharmaceutics.jpg"><img src="assets/img/campus/staff-pharmaceutics.jpg" alt="Pharmaceutics technical staff" loading="lazy"><figcaption><b>Pharmaceutics</b>Technical staff</figcaption></button>
@@ -682,6 +872,9 @@
           <li><a href="#program">Pharm.D. Program</a></li>
           <li><a href="#faculty">Faculty Directory</a></li>
           <li><a href="#research">Research Facilities</a></li>
+          <li><a href="facilities.html">Campus &amp; Infrastructure</a></li>
+          <li><a href="research.html">Grants, Innovation &amp; MoUs</a></li>
+          <li><a href="people.html">Academic Team &amp; Advisors</a></li>
           <li><a href="#publications">Publications</a></li>
           <li><a href="#calendar">Academic Calendar</a></li>
           <li><a href="alumni.html">Alumni Registration</a></li>

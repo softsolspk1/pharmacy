@@ -15,10 +15,10 @@
   <link rel="apple-touch-icon" href="assets/brand/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-page="alumni">
 
 <!-- SVG icon sprite -->
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -77,6 +77,7 @@
       <a href="index.html#admissions">Admissions</a>
       <a href="index.html#calendar">Academic Calendar</a>
       <a href="catalogue.pdf" target="_blank" rel="noopener">Catalogue 2026–27</a>
+      <a href="index.html#contact">Contact</a>
       <a href="https://uok.edu.pk" target="_blank" rel="noopener">uok.edu.pk ↗</a>
     </div>
   </div>
@@ -98,29 +99,53 @@
     </a>
 
     <nav class="main-nav" aria-label="Main">
-      <div class="nav-drop">
+      <div class="nav-drop" data-nav="about">
         <button type="button" aria-haspopup="true">About <svg><use href="#i-chev"/></svg></button>
         <div class="nav-panel">
           <a href="index.html#about"><b>History &amp; Heritage</b><small>Pakistan's first faculty of pharmacy, since 1964</small></a>
           <a href="index.html#leadership"><b>Leadership</b><small>Messages from the Vice Chancellor &amp; Dean</small></a>
-          <a href="index.html#milestones"><b>Milestones</b><small>Decades of pioneering achievements</small></a>
-          <a href="index.html#gallery"><b>Campus &amp; People</b><small>Facilities and our technical staff</small></a>
+          <a href="index.html#rankings"><b>Rankings &amp; Accreditation</b><small>QS rankings, PCP &amp; HEC approval</small></a>
+          <a href="index.html#gallery"><b>Campus &amp; People</b><small>Photo gallery and our technical staff</small></a>
         </div>
       </div>
       <a href="index.html#departments">Departments</a>
-      <div class="nav-drop">
+      <div class="nav-drop" data-nav="academics">
         <button type="button" aria-haspopup="true">Academics <svg><use href="#i-chev"/></svg></button>
         <div class="nav-panel">
-          <a href="index.html#program"><b>Pharm.D. Program</b><small>5 years · 10 semesters · course schedule</small></a>
+          <a href="index.html#programs"><b>Degree Programs</b><small>Pharm.D., M.Phil. &amp; Ph.D.</small></a>
+          <a href="index.html#program"><b>Pharm.D. Curriculum</b><small>5 years · 10 semesters · course schedule</small></a>
           <a href="index.html#admissions"><b>Admissions &amp; Rules</b><small>Merit categories, attendance, promotion</small></a>
           <a href="index.html#calendar"><b>Academic Calendar</b><small>Morning &amp; evening programs</small></a>
         </div>
       </div>
-      <a href="index.html#faculty">Faculty</a>
-      <a href="index.html#research">Research</a>
-      <a href="index.html#student-life">Student Life</a>
-      <a href="alumni.html" class="is-active" aria-current="page">Alumni</a>
-      <a href="index.html#contact">Contact</a>
+      <div class="nav-drop" data-nav="people">
+        <button type="button" aria-haspopup="true">Faculty <svg><use href="#i-chev"/></svg></button>
+        <div class="nav-panel">
+          <a href="index.html#faculty"><b>Faculty Directory</b><small>Profiles of our professors and lecturers</small></a>
+          <a href="people.html"><b>Academic Team</b><small>Adjunct, visiting faculty &amp; teaching assistants</small></a>
+          <a href="people.html#advisors"><b>Student Advisors</b><small>Advisory office in the New Building</small></a>
+          <a href="people.html#committees"><b>Faculty Committees</b><small>Library, scholarship, career fair &amp; more</small></a>
+        </div>
+      </div>
+      <div class="nav-drop" data-nav="research">
+        <button type="button" aria-haspopup="true">Research <svg><use href="#i-chev"/></svg></button>
+        <div class="nav-panel">
+          <a href="index.html#research"><b>Research Institutes</b><small>RIPS, BBRF, Tibb-e-Nabavi lab</small></a>
+          <a href="research.html"><b>Grants &amp; Innovation</b><small>NRPU, SRSP, PSF and the Sindh HEC showcase</small></a>
+          <a href="research.html#mou"><b>Partnerships &amp; MoUs</b><small>Hospitals, pharmacies and industry</small></a>
+          <a href="index.html#publications"><b>PJPS &amp; Publications</b><small>Our journals and indexing</small></a>
+        </div>
+      </div>
+      <a href="facilities.html" data-nav="campus">Campus</a>
+      <div class="nav-drop" data-nav="life">
+        <button type="button" aria-haspopup="true">Student Life <svg><use href="#i-chev"/></svg></button>
+        <div class="nav-panel">
+          <a href="index.html#student-life"><b>Clubs &amp; Societies</b><small>Science, literary, sports and leisure clubs</small></a>
+          <a href="index.html#student-life"><b>Career Fair &amp; Events</b><small>KUAPC, science fair, sports gala</small></a>
+          <a href="facilities.html#green"><b>Green Spaces</b><small>Restored lawns and student seating</small></a>
+          <a href="alumni.html"><b>Alumni</b><small>Register and stay connected</small></a>
+        </div>
+      </div>
     </nav>
 
     <div class="header-actions">
@@ -135,19 +160,28 @@
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
 <aside class="drawer" id="drawer" aria-label="Mobile menu">
   <div class="drawer-head">
-    <strong style="font-family:var(--font-serif);color:var(--brand-800)">Menu</strong>
+    <strong style="font-family:var(--font-display);color:var(--brand-800)">Menu</strong>
     <button class="icon-btn" type="button" id="menuClose" aria-label="Close menu"><svg><use href="#i-close"/></svg></button>
   </div>
   <nav>
+    <span class="drawer-label">About</span>
     <a href="index.html#about">About the Faculty</a>
     <a href="index.html#leadership">Leadership</a>
+    <a href="index.html#rankings">Rankings &amp; Accreditation</a>
     <a href="index.html#departments">Departments</a>
-    <a href="index.html#program">Pharm.D. Program</a>
-    <a href="index.html#faculty">Faculty Directory</a>
-    <a href="index.html#research">Research &amp; Facilities</a>
-    <a href="index.html#publications">Publications</a>
+    <span class="drawer-label">Academics</span>
+    <a href="index.html#programs">Degree Programs</a>
+    <a href="index.html#program">Pharm.D. Curriculum</a>
     <a href="index.html#admissions">Admissions &amp; Rules</a>
     <a href="index.html#calendar">Academic Calendar</a>
+    <span class="drawer-label">People &amp; Research</span>
+    <a href="index.html#faculty">Faculty Directory</a>
+    <a href="people.html">Academic Team &amp; Advisors</a>
+    <a href="index.html#research">Research Institutes</a>
+    <a href="research.html">Grants, Innovation &amp; MoUs</a>
+    <a href="index.html#publications">PJPS &amp; Publications</a>
+    <span class="drawer-label">Campus &amp; Community</span>
+    <a href="facilities.html">Campus &amp; Infrastructure</a>
     <a href="index.html#student-life">Student Life</a>
     <a href="index.html#gallery">Gallery</a>
     <a href="alumni.html">Alumni</a>
@@ -160,7 +194,6 @@
 </aside>
 
 <main id="main">
-
   <!-- ============ PAGE HEADER ============ -->
   <section class="page-hero">
     <img src="assets/img/campus/pharmacy-building.jpg" alt="" width="1920" height="1277">
@@ -217,7 +250,6 @@
       </div>
     </div>
   </section>
-
 </main>
 
 <!-- Footer -->
@@ -244,6 +276,9 @@
           <li><a href="index.html#program">Pharm.D. Program</a></li>
           <li><a href="index.html#faculty">Faculty Directory</a></li>
           <li><a href="index.html#research">Research Facilities</a></li>
+          <li><a href="facilities.html">Campus &amp; Infrastructure</a></li>
+          <li><a href="research.html">Grants, Innovation &amp; MoUs</a></li>
+          <li><a href="people.html">Academic Team &amp; Advisors</a></li>
           <li><a href="index.html#publications">Publications</a></li>
           <li><a href="index.html#calendar">Academic Calendar</a></li>
           <li><a href="alumni.html">Alumni Registration</a></li>

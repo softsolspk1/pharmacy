@@ -353,6 +353,18 @@ const FOPS_DATA = {
     "image": "assets/img/faculty/p145.jpg"
   },
   {
+    "id": "fac-146",
+    "name": "Dr. Humera Khatoon",
+    "department": "Pharmacology",
+    "designation": "Associate Professor",
+    "qualification": "Ph.D., M.Phil., B.Pharm. (University of Karachi)",
+    "year_of_association": "2026",
+    "email": "",
+    "phone": "(+92-21) 99261300-7",
+    "bio": "Dr. Humera Khatoon joined the Department of Pharmacology, Faculty of Pharmacy and Pharmaceutical Sciences, as an Associate Professor in 2026. She received her B.Pharm., M.Phil. and Ph.D. degrees from the University of Karachi.",
+    "image": "assets/img/faculty/p146.jpg"
+  },
+  {
     "id": "fac-187",
     "name": "Prof. Dr. Muhammad Mohtasheem ul Hasan",
     "department": "Pharmacognosy",
@@ -1339,7 +1351,7 @@ const FOPS_DATA = {
     currentStudents: "1500+",
     facultyMembers: "36+ Ph.D. & Specialist Faculty",
     qsRanking: "Top 200 QS World Ranking (Pharmacy & Pharmacology)",
-    publicationsJournal: "PJPS (Impact Factor 0.692, Clarivate / PubMed Indexed)"
+    publicationsJournal: "PJPS (JCR Impact Factor 0.6 for 2024, Clarivate / PubMed / Scopus indexed)"
   },
 
   academicCalendar: {
@@ -1385,7 +1397,7 @@ const FOPS_DATA = {
     {
       title: "Pakistan Journal of Pharmaceutical Sciences (PJPS)",
       status: "Official Bi-Monthly Scholarly Journal",
-      impactFactor: "Impact Factor 0.692",
+      impactFactor: "JCR Impact Factor 0.6 (2024)",
       indexing: "Chemical Abstracts, MEDLINE/PubMed, Index Copernicus, CAB Abstracts, ISI, Global Health, SCImago, EBSCO, PakMediNet",
       description: "Premier peer-reviewed scientific journal publishing cutting-edge international research across all disciplines of pharmacy, pharmacology, pharmaceutics, and natural drug products."
     },

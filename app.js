@@ -24,6 +24,16 @@
     'pharmacy-practice': 'Pharmacy Practice'
   };
 
+  // Colour class per department (see .dc-* in styles.css)
+  const DEPT_CLASS = {
+    'Pharmaceutics': 'dc-pharmaceutics',
+    'Pharmaceutical Chemistry': 'dc-chemistry',
+    'Pharmacology': 'dc-pharmacology',
+    'Pharmacognosy': 'dc-pharmacognosy',
+    'Pharmacy Practice': 'dc-practice'
+  };
+  const deptClass = (name) => DEPT_CLASS[name] || '';
+
   // Faculty members who also hold appointments in another department
   const ALSO_IN = { 'fac-40': ['Pharmacy Practice'], 'fac-39': ['Pharmacy Practice'] };
 
@@ -132,7 +142,7 @@
     const tabs = $('#deptTabs');
     if (!tabs || !D) return;
     tabs.innerHTML = D.departments.map((d, i) => `
-      <button class="dept-tab${i === 0 ? ' is-active' : ''}" role="tab" aria-selected="${i === 0}" data-dept="${esc(d.id)}">
+      <button class="dept-tab ${deptClass(DEPT_SHORT[d.id])}${i === 0 ? ' is-active' : ''}" role="tab" aria-selected="${i === 0}" data-dept="${esc(d.id)}">
         <span class="dot"></span>${esc(DEPT_SHORT[d.id] || d.name)}
       </button>`).join('');
     $$('.dept-tab', tabs).forEach((b) => b.addEventListener('click', () => selectDept(b.dataset.dept)));
@@ -150,7 +160,7 @@
     const short = DEPT_SHORT[d.id];
     const count = D.faculty.filter((f) => deptOf(f).includes(short)).length;
     $('#deptPanel').innerHTML = `
-      <div class="dept-panel" role="tabpanel">
+      <div class="dept-panel ${deptClass(short)}" role="tabpanel">
         <div class="dept-media">
           <img src="${esc(d.cover_img)}" alt="" loading="lazy">
           <div class="dept-media-cap">
@@ -200,9 +210,8 @@
     $$('.sem-btn', list).forEach((b) => b.addEventListener('click', () => selectSem(+b.dataset.sem)));
     selectSem(0);
 
-    const totalCr = D.curriculum.reduce((a, s) => a + (parseInt(s.total_cr, 10) || 0), 0);
     const totalCourses = D.curriculum.reduce((a, s) => a + s.courses.length, 0);
-    if (totalCr) $('#totalCredits').textContent = totalCr;
+    // The total credit hours shown is the official figure (NCRC-HEC/PCP 2025: 195 Cr. Hrs. without specialisation), set in index.html
     $('#totalCourses').textContent = totalCourses;
 
     const def = $('#defGrid');
@@ -244,7 +253,7 @@
     const names = ['All'].concat(D.departments.map((d) => DEPT_SHORT[d.id]));
     wrap.innerHTML = names.map((n) => {
       const c = n === 'All' ? D.faculty.length : D.faculty.filter((f) => deptOf(f).includes(n)).length;
-      return `<button class="fac-filter${n === facFilter ? ' is-active' : ''}" data-filter="${esc(n)}" aria-pressed="${n === facFilter}">${n === 'All' ? 'All departments' : esc(n)}<span class="count">${c}</span></button>`;
+      return `<button class="fac-filter ${deptClass(n)}${n === facFilter ? ' is-active' : ''}" data-filter="${esc(n)}" aria-pressed="${n === facFilter}">${n === 'All' ? 'All departments' : esc(n)}<span class="count">${c}</span></button>`;
     }).join('');
     $$('.fac-filter', wrap).forEach((b) => b.addEventListener('click', () => setFacultyFilter(b.dataset.filter)));
   }
@@ -269,7 +278,7 @@
     grid.innerHTML = list.map((f) => {
       const badge = /dean/i.test(f.designation) ? 'Dean' : /chair/i.test(f.designation) ? 'Chair' : /coordinator/i.test(f.designation) ? 'Coordinator' : '';
       return `
-      <button class="fac-card" data-fac="${esc(f.id)}" aria-label="View profile of ${esc(f.name)}">
+      <button class="fac-card ${deptClass(f.department)}" data-fac="${esc(f.id)}" aria-label="View profile of ${esc(f.name)}">
         <div class="fac-photo">
           <img src="${esc(f.image)}" alt="${esc(f.name)}" data-name="${esc(f.name)}" loading="lazy" width="260" height="330">
           ${badge ? `<span class="fac-badge">${badge}</span>` : ''}
@@ -379,10 +388,15 @@
   /* ---------- Global search ---------- */
   let searchIndex = [];
   // Scroll to a section on this page, or open the page that holds it
+  // Targets may be a section id on index.html or a "page.html#section" path
   function jumpTo(id) {
-    const el = document.getElementById(id);
+    const [file, hash] = id.includes('.html') ? id.split('#') : [null, id];
+    const here = (location.pathname.split('/').pop() || 'index.html');
+    if (file && file !== here) { location.href = id; return; }
+    const el = hash && document.getElementById(hash);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
-    else location.href = id === 'alumni' ? 'alumni.html' : 'index.html#' + id;
+    else if (!file) location.href = hash === 'alumni' ? 'alumni.html' : 'index.html#' + hash;
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   function buildIndex() {
     searchIndex = [];
@@ -391,8 +405,27 @@
     D.curriculum.forEach((s, i) => s.courses.forEach((c) => searchIndex.push({ type: 'Course', title: `${c.code.replace(/^\*+/, '')} · ${c.title}`, sub: `${s.title} · ${c.cr_hrs} Cr. Hrs.`, ico: 'book', text: [c.code, c.title, c.category].join(' '), go: () => { closeModals(); if (!IS_HOME) return jumpTo('program'); selectSem(i); $('#program').scrollIntoView({ behavior: 'smooth' }); } })));
     [
       ['Admissions & merit categories', 'admissions', 'clip'], ['Academic calendar 2027', 'calendar', 'cal'], ['Research facilities: RIPS, BBRF, Tibb-e-Nabavi', 'research', 'flask'],
-      ['PJPS & publications', 'publications', 'file'], ['Student clubs (KUPSC)', 'student-life', 'users'], ['Alumni registration', 'alumni', 'users'],['Contact the Dean\'s Office', 'contact', 'mail'], ['History & milestones', 'about', 'building']
-    ].forEach(([t, id, ico]) => searchIndex.push({ type: 'Page', title: t, sub: 'Jump to section', ico, text: t, go: () => { closeModals(); jumpTo(id); } }));
+      ['PJPS & publications', 'publications', 'file'], ['Student clubs (KUPSC)', 'student-life', 'users'], ['Alumni registration', 'alumni', 'users'],['Contact the Dean\'s Office', 'contact', 'mail'], ['History & milestones', 'about', 'building'],
+      ['QS rankings & accreditation', 'rankings', 'trophy', 'QS world university subject ranking Asia sustainability PCP HEC'],
+      ['Degree programs: Pharm.D., M.Phil., Ph.D.', 'programs', 'cap', 'postgraduate mphil phd research degree'],
+      ['Curriculum adoption: NCRC & PCP 2025', 'program', 'clip', 'board of faculty academic council batch 2030'],
+      ['Campus & infrastructure', 'facilities.html', 'building', 'old building new building facilities'],
+      ['Auditorium & classrooms', 'facilities.html#teaching', 'building', 'smart classroom colloquium lecture hall'],
+      ['Seminar library & conference room', 'facilities.html#library', 'book', 'books journals reading'],
+      ['Laboratories: model pharmacy, ICT, Tibb-e-Nabawi', 'facilities.html#labs', 'flask', 'lab formulation BBRF computer simulation'],
+      ['Fire safety, first aid & CCTV', 'facilities.html#safety', 'shield', 'security surveillance extinguisher'],
+      ['Wi-Fi, solar power & generators', 'facilities.html#connectivity', 'globe', 'internet broadband energy electricity'],
+      ['Green spaces', 'facilities.html#green', 'leaf', 'lawn benches garden'],
+      ['Distance learning studio', 'facilities.html#future', 'micro', 'future recording online lectures'],
+      ['Research grants: NRPU, SRSP, PSF', 'research.html#grants', 'award', 'funding project HEC Sindh'],
+      ['Sindh HEC Research Showcase', 'research.html#showcase', 'star', 'innovation exhibition'],
+      ['Technologies & industry services', 'research.html#technologies', 'pill', 'MediscanTech Nebulous Medibuddy bioequivalence QbD microneedle'],
+      ['PJPS editors, metrics & indexing', 'research.html#pjps', 'file', 'impact factor citescore scopus editor'],
+      ['MoUs: hospitals, pharmacies & industry', 'research.html#mou', 'heart', 'partner SIUT Patel Dvago Bosch clerkship'],
+      ['Adjunct, visiting & teaching staff', 'people.html#teams', 'users', 'teaching assistant associate clinical coordinator'],
+      ['Student advisors', 'people.html#advisors', 'users', 'advisory office counselling'],
+      ['Faculty committees & career fair', 'people.html#committees', 'clip', 'KUAPC scholarship seminar library garden catalogue']
+    ].forEach(([t, id, ico, kw]) => searchIndex.push({ type: 'Page', title: t, sub: id.includes('.html') ? 'Open page' : 'Jump to section', ico, text: t + ' ' + (kw || ''), go: () => { closeModals(); jumpTo(id); } }));
   }
   function openSearch() {
     openModal('#searchModal');
@@ -441,7 +474,8 @@
   /* ---------- Gallery lightbox ---------- */
   let lbItems = [], lbIndex = 0;
   function initGallery() {
-    lbItems = $$('#gallery-grid .g-item');
+    if (!$('#lightbox')) return;
+    lbItems = $$('.g-item');
     lbItems.forEach((b, i) => b.addEventListener('click', () => { lbIndex = i; lbShow(); lastFocus = b; $('#lightbox').classList.add('is-open'); document.body.style.overflow = 'hidden'; }));
     $('.lb-prev').addEventListener('click', (e) => { e.stopPropagation(); lbStep(-1); });
     $('.lb-next').addEventListener('click', (e) => { e.stopPropagation(); lbStep(1); });
@@ -475,19 +509,40 @@
     $('#drawerBackdrop').addEventListener('click', close);
     $$('#drawer nav a, #drawer .btn').forEach((a) => a.addEventListener('click', close));
 
-    // Active nav highlighting
-    const links = $$('.main-nav > a');
-    const map = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
-    if ('IntersectionObserver' in window) {
+    // Active nav highlighting: inner pages light up their own menu item;
+    // on the home page, the item whose section is on screen
+    const items = $$('.main-nav > a, .main-nav > .nav-drop');
+    const setActive = (el) => items.forEach((i) => i.classList.toggle('is-active', i === el));
+    const page = document.body.dataset.page;
+    const pageNav = { campus: 'campus', research: 'research', people: 'people', alumni: 'life' }[page];
+    if (pageNav) setActive($(`.main-nav [data-nav="${pageNav}"]`));
+    const map = new Map();
+    items.forEach((it) => {
+      const hrefs = it.matches('a') ? [it.getAttribute('href')] : $$('.nav-panel a', it).map((a) => a.getAttribute('href'));
+      hrefs.forEach((h) => { if (h && h[0] === '#' && !map.has(h.slice(1))) map.set(h.slice(1), it); });
+    });
+    if (!pageNav && 'IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => {
-        entries.forEach((en) => {
-          if (en.isIntersecting && map.has(en.target.id)) {
-            links.forEach((l) => l.classList.remove('is-active'));
-            map.get(en.target.id).classList.add('is-active');
-          }
-        });
+        entries.forEach((en) => { if (en.isIntersecting && map.has(en.target.id)) setActive(map.get(en.target.id)); });
       }, { rootMargin: '-45% 0px -50% 0px' });
       map.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+    }
+
+    // In-page sub-navigation on inner pages
+    const sub = $$('.subnav a[href^="#"]');
+    if (sub.length && 'IntersectionObserver' in window) {
+      const io2 = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (!en.isIntersecting) return;
+          sub.forEach((a) => {
+            const on = a.getAttribute('href') === '#' + en.target.id;
+            a.classList.toggle('is-active', on);
+            // Keep the active link visible in the horizontally scrolling bar without moving the page
+            if (on) a.parentElement.scrollLeft = a.offsetLeft - (a.parentElement.clientWidth - a.offsetWidth) / 2;
+          });
+        });
+      }, { rootMargin: '-40% 0px -55% 0px' });
+      sub.forEach((a) => { const s = document.getElementById(a.getAttribute('href').slice(1)); if (s) io2.observe(s); });
     }
 
     const y = $('#year');
@@ -618,7 +673,7 @@
   }
 
   /* ---------- Boot ---------- */
-  // index.html holds every section; inner pages (alumni.html) only share the header, footer and search
+  // index.html holds the data-driven sections; inner pages (alumni, facilities, research, people) share the header, footer and search
   const IS_HOME = !!document.getElementById('home');
 
   function boot() {
